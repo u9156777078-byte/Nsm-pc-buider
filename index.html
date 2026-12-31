@@ -523,5 +523,259 @@ renderProducts();
 renderBuild();
 checkCompatibility();
 </script>
+ 
+<style>
+#nsm3d {
+  width: 100%;
+  height: 550px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #792cff;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at center, #21103e, #08080d 75%);
+  touch-action: none;
+}
+#nsm3d canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#nsm3d .nsm-label {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  color: #d7baff;
+  font: bold 15px Arial;
+  pointer-events: none;
+}
+#nsm3d .nsm-help {
+  position: absolute;
+  bottom: 12px;
+  width: 100%;
+  text-align: center;
+  color: #d7baff;
+  font: 12px Arial;
+  pointer-events: none;
+}
+</style>
+
+<section style="margin:25px 0;">
+  <h2 style="color:#bd8cff;text-align:center;">
+    NSM 3D PC BUILDER
+  </h2>
+  <div id="nsm3d">
+    <div class="nsm-label">⚡ GAMING PC • RGB PURPLE</div>
+    <div class="nsm-help">👆 Glisse pour tourner • Pince pour zoomer</div>
+  </div>
+</section>
+
+<script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+const box = document.getElementById("nsm3d");
+if (box && !box.dataset.ready) {
+  box.dataset.ready = "1";
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#090711");
+
+  const camera = new THREE.PerspectiveCamera(
+    42, box.clientWidth / box.clientHeight, 0.1, 100
+  );
+  camera.position.set(4.5, 3.2, 6.5);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(box.clientWidth, box.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  box.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+  const purple = new THREE.PointLight(0x9b35ff, 100, 12);
+  purple.position.set(2, 3, 3);
+  scene.add(purple);
+
+  const blue = new THREE.PointLight(0x283cff, 70, 10);
+  blue.position.set(-3, 1, 2);
+  scene.add(blue);
+
+  const pc = new THREE.Group();
+  scene.add(pc);
+
+  function material(color, metalness=0.3, roughness=0.4) {
+    return new THREE.MeshStandardMaterial({
+      color, metalness, roughness
+    });
+  }
+
+  function cube(w,h,d,x,y,z,mat) {
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(w,h,d), mat
+    );
+    mesh.position.set(x,y,z);
+    pc.add(mesh);
+    return mesh;
+  }
+
+  const black = material("#17151e",0.7);
+  const dark = material("#292431",0.6);
+  const board = material("#101c20");
+  const silver = material("#777987",0.8);
+  const glass = new THREE.MeshPhysicalMaterial({
+    color:"#a77aff",
+    transparent:true,
+    opacity:0.09,
+    roughness:0.1,
+    metalness:0.1,
+    side:THREE.DoubleSide,
+    depthWrite:false
+  });
+
+  // Boîtier
+  cube(3.2,3.8,1.8,0,0,0,black);
+  cube(3.05,3.65,0.04,0,0,-0.92,dark);
+
+  // Panneau transparent
+  cube(3.05,3.65,0.025,0,0,0.93,glass);
+
+  // Structure du boîtier
+  cube(3.25,0.12,1.9,0,-1.92,0,black);
+  cube(3.25,0.12,1.9,0,1.92,0,black);
+  cube(0.12,3.8,1.9,-1.6,0,0,black);
+  cube(0.12,3.8,1.9,1.6,0,0,black);
+
+  // Carte mère
+  cube(2.65,3.05,0.08,0,0,-0.78,board);
+
+  // Carte graphique
+  cube(2.3,0.42,0.45,0,-0.65,0.25,black);
+  cube(2.05,0.08,0.08,0,-0.65,0.5,
+    material("#a64dff",0.4));
+
+  // Refroidissement processeur
+  cube(0.85,0.85,0.22,0.15,0.55,0.1,silver);
+  cube(0.62,0.62,0.25,0.15,0.55,0.25,
+    material("#25103e"));
+
+  // RAM
+  for(let i=0;i<2;i++){
+    cube(0.13,1.25,0.15,
+      0.9+i*0.25,0.55,0.12,
+      material("#8c3dff"));
+  }
+
+  // Trois ventilateurs RGB
+  function fan(x,y,z) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.43,0.055,12,48),
+      new THREE.MeshStandardMaterial({
+        color:"#b44cff",
+        emissive:"#8b20ff",
+        emissiveIntensity:2
+      })
+    );
+    ring.position.set(x,y,z);
+    pc.add(ring);
+
+    const center = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.13,0.13,0.12,32),
+      material("#8e43ff")
+    );
+    center.rotation.x=Math.PI/2;
+    center.position.set(x,y,z);
+    pc.add(center);
+
+    for(let i=0;i<7;i++){
+      const blade = new THREE.Mesh(
+        new THREE.BoxGeometry(0.12,0.3,0.035),
+        material("#8d7aab")
+      );
+      const a=i*Math.PI*2/7;
+      blade.position.set(
+        x+Math.cos(a)*0.22,
+        y+Math.sin(a)*0.22,
+        z+0.03
+      );
+      blade.rotation.z=a;
+      pc.add(blade);
+    }
+  }
+
+  fan(-0.9,1.25,1.02);
+  fan(0,1.25,1.02);
+  fan(0.9,1.25,1.02);
+
+  // Pieds
+  cube(0.35,0.12,0.35,-1.25,-2,0,black);
+  cube(0.35,0.12,0.35,1.25,-2,0,black);
+
+  // Rotation et zoom au doigt
+  let dragging=false, lastX=0,lastY=0;
+  let distance=7.8;
+  let pinchStart=0;
+
+  box.addEventListener("pointerdown",e=>{
+    dragging=true;
+    lastX=e.clientX;
+    lastY=e.clientY;
+    box.setPointerCapture(e.pointerId);
+  });
+
+  box.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    const dx=e.clientX-lastX;
+    const dy=e.clientY-lastY;
+    pc.rotation.y+=dx*0.009;
+    pc.rotation.x+=dy*0.006;
+    pc.rotation.x=Math.max(-0.8,Math.min(0.8,pc.rotation.x));
+    lastX=e.clientX;
+    lastY=e.clientY;
+  });
+
+  box.addEventListener("pointerup",()=>dragging=false);
+  box.addEventListener("pointercancel",()=>dragging=false);
+
+  box.addEventListener("wheel",e=>{
+    distance=Math.max(4.5,Math.min(12,distance+e.deltaY*0.008));
+  },{passive:true});
+
+  let lastPinch=0;
+  box.addEventListener("touchmove",e=>{
+    if(e.touches.length===2){
+      const dx=e.touches[0].clientX-e.touches[1].clientX;
+      const dy=e.touches[0].clientY-e.touches[1].clientY;
+      const d=Math.hypot(dx,dy);
+      if(lastPinch) distance=Math.max(4.5,Math.min(12,
+        distance-(d-lastPinch)*0.012));
+      lastPinch=d;
+    }
+  },{passive:true});
+  box.addEventListener("touchend",()=>lastPinch=0);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!dragging) pc.rotation.y+=0.002;
+    camera.position.set(
+      Math.sin(pc.rotation.y)*distance*0.55,
+      2.2,
+      Math.cos(pc.rotation.y)*distance
+    );
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  }
+  animate();
+
+  new ResizeObserver(()=>{
+    const w=box.clientWidth,h=box.clientHeight;
+    camera.aspect=w/h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w,h);
+  }).observe(box);
+}
+</script>
+
 </body>
 </html>
