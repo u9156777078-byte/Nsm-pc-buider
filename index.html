@@ -4,14 +4,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NSM PC BUILDER V5</title>
+<title>NSM PC BUILDER V5.1</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090810;color:white;font-family:Arial,sans-serif}
 header{padding:22px;text-align:center;background:#120d20;border-bottom:1px solid #873cff}
 header h1{margin:0;color:#bd83ff;font-size:30px}
 header p{color:#aaa;margin-bottom:0}
-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:20px;max-width:1600px;margin:auto}
+main{
+display:grid;
+grid-template-columns:minmax(0,1fr) 380px;
+gap:22px;
+padding:20px;
+max-width:1800px;
+margin:auto;
+align-items:start
+}
 h2{color:#c28cff}
 .panel{background:#14111d;border:1px solid #392052;border-radius:16px;padding:17px;margin-bottom:18px}
 #pc3d{height:550px;width:100%;border:1px solid #873cff;border-radius:15px;overflow:hidden;background:radial-gradient(#291344,#08070e);touch-action:none;position:relative}
@@ -20,7 +28,12 @@ h2{color:#c28cff}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{background:#21162e;padding:15px;border-radius:12px}
 .stat strong{display:block;color:#c28cff;font-size:21px;margin-top:8px}
-.catalog{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+.catalog{
+position:sticky;
+top:12px;
+height:calc(100vh - 24px);
+overflow-y:auto;
+}
 select,input{background:#0d0b14;color:white;border:1px solid #7040a0;padding:12px;border-radius:9px;width:100%;margin:7px 0}
 button{background:#873cff;color:white;border:0;border-radius:9px;padding:11px 14px;font-weight:bold;cursor:pointer}
 button:hover{background:#a45bff}
@@ -33,8 +46,8 @@ button:hover{background:#a45bff}
 .small{color:#aaa;font-size:12px}
 @media(max-width:850px){
  main{display:flex;flex-direction:column;padding:10px}
- .catalog{position:static;max-height:none;order:2}
- .workspace{order:1}
+ .catalog{position:static;height:auto;max-height:none;order:2;width:100%}
+ .workspace{order:1;width:100%}
  #pc3d{height:550px}
  header h1{font-size:24px}
 }
@@ -42,7 +55,7 @@ button:hover{background:#a45bff}
 </head>
 <body>
 <header>
-<h1>⚡ NSM PC BUILDER V5</h1>
+<h1>⚡ NSM PC BUILDER V5.1</h1>
 <p>Configure ton setup gaming ultime</p>
 </header>
 
@@ -226,6 +239,9 @@ let cpuFactor=cpu?Math.min(1.3,0.75+cpu.power*0.1):0.8;
 let result=Math.round(base[game.value]*gpu*cpuFactor*Number(quality.value)*Number(resolution.value));
 document.getElementById("fps").textContent="Environ "+result+" FPS";
 }
+
+renderCatalog();
+update();
 </script>
 
 <script type="module">
