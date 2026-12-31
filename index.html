@@ -4,213 +4,464 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NSM PC BUILDER</title>
+<title>NSM PC BUILDER V3</title>
 <style>
+:root {
+  --bg:#09090e;
+  --panel:#15131e;
+  --purple:#8b5cf6;
+  --light:#c4a5ff;
+  --border:#302641;
+  --text:#f5f0ff;
+  --muted:#a59ab5;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#090811;color:white;font-family:Arial,sans-serif}
-header{padding:28px 16px;text-align:center;background:linear-gradient(120deg,#160b32,#351078,#100b20);border-bottom:1px solid #8b45ff}
-.logo{font-size:30px;font-weight:900;color:#c69aff}
-header p{color:#d5c6e8}
-main{max-width:950px;margin:25px auto;padding:15px}
-h2{color:#c69aff}
-.card{background:#151321;border:1px solid #38245a;border-radius:15px;padding:20px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-label{display:block;color:#d9c9f5;margin-bottom:7px;font-size:14px}
-select{width:100%;padding:13px;border-radius:9px;background:#242035;color:white;border:1px solid #7042a8;font-size:15px}
-button{background:#873cff;color:white;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:15px}
-button:hover{background:#a66aff}
-.total{font-size:34px;color:#c69aff;font-weight:bold}
-.result{font-size:22px;color:#b98aff;font-weight:bold}
-.small{font-size:13px;color:#aaa;line-height:1.6}
-footer{text-align:center;padding:25px;color:#888}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px 4%;background:#100d18;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;color:var(--light)}
+.logo span{color:white}
+header p{color:var(--muted);margin:5px 0 0;font-size:12px}
+.layout{
+  max-width:1600px;margin:auto;padding:24px;
+  display:grid;grid-template-columns:minmax(0,1fr) 310px;
+  gap:24px;align-items:start;
+}
+main{min-width:0}
+h1{font-size:30px;margin:5px 0 8px}
+.subtitle{color:var(--muted);margin-bottom:24px}
+.summary,.products-area,.catalog,.fps{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:17px;padding:20px;margin-bottom:20px;
+}
+.summary-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.stat{background:#211a2d;padding:15px;border-radius:12px}
+.stat small{color:var(--muted);display:block;margin-bottom:8px}
+.stat strong{font-size:21px;color:var(--light)}
+.build-list{margin-top:15px}
+.build-item{
+  display:flex;justify-content:space-between;gap:12px;
+  padding:12px 0;border-bottom:1px solid var(--border);
+}
+.build-item small{display:block;color:var(--muted);margin-top:4px}
+button,select,input{
+  font:inherit;border-radius:9px;padding:11px;
+}
+button{
+  cursor:pointer;border:0;background:var(--purple);
+  color:white;font-weight:bold;
+}
+button:hover{filter:brightness(1.15)}
+.remove{background:#392238;color:#ffb5d1;padding:7px 10px}
+.catalog{
+  position:sticky;top:15px;max-height:calc(100vh - 30px);
+  overflow-y:auto;
+}
+.catalog h2{margin-top:0}
+.catalog small{color:var(--muted)}
+.search{
+  width:100%;margin:15px 0;background:#0d0b13;
+  border:1px solid var(--border);color:white;
+}
+.categories{display:grid;gap:7px}
+.category{
+  width:100%;text-align:left;background:#211a2d;
+  color:#e7dcff;border:1px solid transparent;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.category.active{
+  background:#4c2781;border-color:#a78bfa;
+}
+.category span{color:#c4a5ff;font-size:12px}
+.products-area h2{margin-top:0}
+.product-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.product{
+  border:1px solid var(--border);background:#1b1725;
+  border-radius:13px;padding:15px;display:flex;
+  flex-direction:column;gap:9px;
+}
+.product h3{font-size:15px;margin:0}
+.product p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.price{font-size:18px;color:var(--light);font-weight:bold}
+.product button{margin-top:auto}
+.tag{
+  display:inline-block;background:#30213f;color:#d9c4ff;
+  border-radius:5px;padding:4px 7px;font-size:10px;width:max-content;
+}
+.fps select{
+  background:#0d0b13;color:white;border:1px solid var(--border);
+  width:100%;margin:8px 0;
+}
+.fps-result{font-size:22px;color:var(--light);font-weight:bold}
+.note{font-size:11px;color:var(--muted);line-height:1.5}
+.empty{color:var(--muted);padding:20px 0}
+.clear{background:#392238;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr;padding:13px}
+  .catalog{position:relative;top:0;max-height:none;grid-row:1}
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .product-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:1fr 1fr}
+  h1{font-size:25px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">NSM PC BUILDER</div>
-<p>Configure ton PC gaming idéal 🎮</p>
+  <div>
+    <div class="logo">NSM <span>PC BUILDER</span> V3</div>
+    <p>Configure ton PC gamer comme un professionnel.</p>
+  </div>
+  <strong>GAMING CONFIGURATOR</strong>
 </header>
 
+<div class="layout">
 <main>
-<div class="card">
-<h2>💻 Configuration du PC</h2>
-<div class="grid">
-<div>
-<label>Processeur</label>
-<select id="cpu">
-<option value="90" data-socket="AM4">Ryzen 5 3600 — 90 €</option>
-<option value="130" data-socket="AM4">Ryzen 5 5600 — 130 €</option>
-<option value="190" data-socket="AM5">Ryzen 5 7600 — 190 €</option>
-<option value="250" data-socket="AM5">Ryzen 7 7700 — 250 €</option>
-<option value="110" data-socket="LGA1700">Intel i5-12400F — 110 €</option>
-<option value="180" data-socket="LGA1700">Intel i5-13400F — 180 €</option>
-</select>
-</div>
+  <h1>Mon PC gamer</h1>
+  <div class="subtitle">Choisis tes composants et construis ta configuration.</div>
 
-<div>
-<label>Carte graphique</label>
-<select id="gpu">
-<option value="100" data-fps="65">RX 590 8 Go — 100 €</option>
-<option value="130" data-fps="90">RX 6500 XT — 130 €</option>
-<option value="170" data-fps="115">RX 6600 — 170 €</option>
-<option value="230" data-fps="145">RX 7600 — 230 €</option>
-<option value="220" data-fps="140">RTX 3060 — 220 €</option>
-<option value="290" data-fps="175">RTX 4060 — 290 €</option>
-<option value="480" data-fps="220">RTX 4070 — 480 €</option>
-</select>
-</div>
+  <section class="summary">
+    <h2>Ma configuration</h2>
+    <div class="summary-grid">
+      <div class="stat"><small>Prix estimé</small><strong id="total">0 €</strong></div>
+      <div class="stat"><small>Composants</small><strong id="count">0</strong></div>
+      <div class="stat"><small>Budget restant</small><strong id="remaining">—</strong></div>
+    </div>
+    <div class="build-list" id="build">
+      <div class="empty">Aucun composant sélectionné. Choisis une catégorie à droite !</div>
+    </div>
+    <button class="clear" onclick="clearBuild()">Vider ma configuration</button>
+  </section>
 
-<div>
-<label>Carte mère</label>
-<select id="board">
-<option value="75" data-socket="AM4">Carte mère AM4 — 75 €</option>
-<option value="110" data-socket="AM5">Carte mère AM5 — 110 €</option>
-<option value="100" data-socket="LGA1700">Carte mère LGA1700 — 100 €</option>
-</select>
-</div>
+  <section class="products-area">
+    <h2 id="categoryTitle">Processeurs</h2>
+    <p class="subtitle" id="categoryDescription">Choisis ton matériel dans le catalogue.</p>
+    <div class="product-grid" id="products"></div>
+  </section>
 
-<div>
-<label>Mémoire RAM</label>
-<select id="ram">
-<option value="30">8 Go — 30 €</option>
-<option value="50">16 Go — 50 €</option>
-<option value="90">32 Go — 90 €</option>
-<option value="160">64 Go — 160 €</option>
-</select>
-</div>
-
-<div>
-<label>Stockage SSD</label>
-<select id="ssd">
-<option value="35">500 Go — 35 €</option>
-<option value="55">1 To — 55 €</option>
-<option value="100">2 To — 100 €</option>
-</select>
-</div>
-
-<div>
-<label>Alimentation</label>
-<select id="psu">
-<option value="50">550 W — 50 €</option>
-<option value="70">650 W — 70 €</option>
-<option value="100">750 W — 100 €</option>
-<option value="130">850 W — 130 €</option>
-</select>
-</div>
-
-<div>
-<label>Boîtier</label>
-<select id="case">
-<option value="45">Boîtier classique — 45 €</option>
-<option value="75">Boîtier gaming RGB — 75 €</option>
-<option value="110">Boîtier premium — 110 €</option>
-</select>
-</div>
-</div>
-<button onclick="calculate()">Calculer mon PC</button>
-</div>
-
-<div class="card">
-<h2>💶 Prix total estimé</h2>
-<div class="total" id="total">0 €</div>
-<p class="small">Prix indicatifs de démonstration, à actualiser selon les vendeurs.</p>
-</div>
-
-<div class="card">
-<h2>🎮 Estimateur FPS</h2>
-<div class="grid">
-<div>
-<label>Jeu</label>
-<select id="game">
-<option value="fortnite">Fortnite</option>
-<option value="valorant">Valorant</option>
-<option value="gta">GTA V</option>
-<option value="minecraft">Minecraft</option>
-</select>
-</div>
-<div>
-<label>Résolution</label>
-<select id="resolution">
-<option value="1">1080p</option>
-<option value="0.72">1440p</option>
-<option value="0.48">4K</option>
-</select>
-</div>
-<div>
-<label>Qualité graphique</label>
-<select id="quality">
-<option value="1">Performance / Faible</option>
-<option value="0.8">Moyenne</option>
-<option value="0.65">Élevée</option>
-</select>
-</div>
-</div>
-<button onclick="calculateFPS()">Estimer les FPS</button>
-<p class="result" id="fps">Choisis tes paramètres !</p>
-<p class="small">Estimation illustrative uniquement : les performances réelles dépendent aussi du processeur, des pilotes, de la RAM, des réglages et des mises à jour du jeu. Ce résultat n'est pas un benchmark vérifié.</p>
-</div>
-
-<div class="card">
-<h2>⚙️ Compatibilité</h2>
-<p id="compat">Appuie sur le bouton pour vérifier ta configuration.</p>
-<button onclick="checkCompatibility()">Vérifier la compatibilité</button>
-</div>
+  <section class="fps">
+    <h2>Estimateur de FPS</h2>
+    <label>Jeu</label>
+    <select id="game">
+      <option value="fortnite">Fortnite</option>
+      <option value="valorant">Valorant</option>
+      <option value="gta5">GTA V</option>
+      <option value="minecraft">Minecraft</option>
+      <option value="rocket">Rocket League</option>
+      <option value="apex">Apex Legends</option>
+    </select>
+    <label>Qualité graphique</label>
+    <select id="quality">
+      <option value="low">Compétitif / Faible</option>
+      <option value="medium">Moyen</option>
+      <option value="high">Élevé</option>
+      <option value="ultra">Ultra</option>
+    </select>
+    <button onclick="estimateFPS()">Calculer les FPS</button>
+    <p class="fps-result" id="fpsResult">Choisis tes composants pour commencer.</p>
+    <p class="note">Estimation indicative uniquement. Les FPS réels dépendent aussi du processeur, des réglages, de la résolution, des pilotes et des mises à jour du jeu.</p>
+  </section>
 </main>
 
-<footer>
-NSM PC BUILDER © 2026<br>
-Créé pour les passionnés de gaming 💜
-</footer>
+<aside class="catalog">
+  <h2>CATALOGUE</h2>
+  <small>Choisis une catégorie pour afficher les produits.</small>
+  <input class="search" id="search" placeholder="Rechercher un composant..." oninput="renderProducts()">
+  <div class="categories" id="categories"></div>
+  <p class="note">Les prix affichés sont des estimations indicatives, pas des tarifs en direct.</p>
+</aside>
+</div>
+
+<footer>© 2026 NSM PC BUILDER — V3</footer>
 
 <script>
-const ids=["cpu","gpu","board","ram","ssd","psu","case"];
+const catalog = {
+"Processeurs":[
+["AMD Ryzen 5 3600","CPU • AM4",75],
+["AMD Ryzen 5 5500","CPU • AM4",85],
+["AMD Ryzen 5 5600","CPU • AM4",105],
+["AMD Ryzen 5 5600X","CPU • AM4",125],
+["AMD Ryzen 7 5700X","CPU • AM4",165],
+["AMD Ryzen 7 5800X3D","CPU • AM4",270],
+["AMD Ryzen 5 7600","CPU • AM5",185],
+["AMD Ryzen 5 7600X","CPU • AM5",205],
+["AMD Ryzen 7 7700","CPU • AM5",260],
+["AMD Ryzen 7 7800X3D","CPU • AM5",380],
+["AMD Ryzen 9 7900X","CPU • AM5",340],
+["AMD Ryzen 9 7950X","CPU • AM5",480],
+["Intel Core i3-12100F","CPU • LGA1700",85],
+["Intel Core i5-12400F","CPU • LGA1700",120],
+["Intel Core i5-13400F","CPU • LGA1700",175],
+["Intel Core i5-14400F","CPU • LGA1700",190],
+["Intel Core i7-12700K","CPU • LGA1700",245],
+["Intel Core i7-13700K","CPU • LGA1700",340],
+["Intel Core i9-14900K","CPU • LGA1700",520]
+],
+"Cartes graphiques":[
+["AMD Radeon RX 580 8GB","GPU • AMD",90],
+["AMD Radeon RX 590 8GB","GPU • AMD",110],
+["AMD Radeon RX 6500 XT","GPU • AMD",130],
+["AMD Radeon RX 6600","GPU • AMD",190],
+["AMD Radeon RX 6650 XT","GPU • AMD",230],
+["AMD Radeon RX 6700 XT","GPU • AMD",290],
+["AMD Radeon RX 7600","GPU • AMD",260],
+["AMD Radeon RX 7700 XT","GPU • AMD",410],
+["AMD Radeon RX 7800 XT","GPU • AMD",500],
+["AMD Radeon RX 7900 XTX","GPU • AMD",900],
+["NVIDIA GTX 1660 Super","GPU • NVIDIA",150],
+["NVIDIA RTX 2060","GPU • NVIDIA",170],
+["NVIDIA RTX 3060 12GB","GPU • NVIDIA",240],
+["NVIDIA RTX 4060","GPU • NVIDIA",300],
+["NVIDIA RTX 4060 Ti","GPU • NVIDIA",390],
+["NVIDIA RTX 4070 Super","GPU • NVIDIA",650],
+["NVIDIA RTX 4070 Ti Super","GPU • NVIDIA",850],
+["NVIDIA RTX 4080 Super","GPU • NVIDIA",1100],
+["NVIDIA RTX 4090","GPU • NVIDIA",1900],
+["NVIDIA RTX 5070","GPU • NVIDIA",650],
+["NVIDIA RTX 5080","GPU • NVIDIA",1200]
+],
+"Cartes mères":[
+["MSI B450M-A Pro Max","AM4 • Micro ATX",65],
+["ASUS Prime B550M-A","AM4 • Micro ATX",105],
+["MSI B550 Tomahawk","AM4 • ATX",145],
+["Gigabyte B550 Aorus Elite","AM4 • ATX",135],
+["ASUS TUF B650-Plus","AM5 • ATX",180],
+["MSI B650 Gaming Plus","AM5 • ATX",165],
+["Gigabyte B650 Eagle AX","AM5 • ATX",175],
+["MSI X670E Gaming Plus","AM5 • ATX",270],
+["ASUS Prime H610M","Intel • LGA1700",85],
+["MSI Pro B760-P","Intel • LGA1700",140],
+["ASUS TUF B760 Plus","Intel • LGA1700",180],
+["MSI Z790 Gaming Plus","Intel • LGA1700",220]
+],
+"RAM":[
+["Kingston Fury 8GB DDR4","DDR4 • 3200 MHz",22],
+["Corsair Vengeance 16GB DDR4","DDR4 • 3200 MHz",40],
+["Kingston Fury 32GB DDR4","DDR4 • 3600 MHz",70],
+["Corsair Vengeance 64GB DDR4","DDR4 • 3200 MHz",130],
+["Corsair Vengeance 16GB DDR5","DDR5 • 5600 MHz",65],
+["Kingston Fury 32GB DDR5","DDR5 • 6000 MHz",105],
+["G.Skill Trident Z5 32GB","DDR5 • 6000 MHz",125],
+["Corsair Vengeance 64GB DDR5","DDR5 • 6000 MHz",190],
+["G.Skill Trident Z5 96GB","DDR5 • 6000 MHz",300]
+],
+"Stockage":[
+["Kingston A400 480GB","SSD SATA",35],
+["Crucial MX500 1TB","SSD SATA",70],
+["Samsung 870 EVO 2TB","SSD SATA",140],
+["Kingston NV2 500GB","SSD NVMe",40],
+["WD Blue SN580 1TB","SSD NVMe",75],
+["Samsung 990 EVO 1TB","SSD NVMe",95],
+["Samsung 990 Pro 2TB","SSD NVMe",170],
+["Crucial P3 Plus 4TB","SSD NVMe",260],
+["Seagate Barracuda 2TB","HDD",65],
+["Seagate Barracuda 4TB","HDD",100]
+],
+"Alimentations":[
+["Corsair CV550","550W • 80+ Bronze",55],
+["MSI MAG A650BN","650W • 80+ Bronze",65],
+["Corsair RM650e","650W • 80+ Gold",105],
+["be quiet! Pure Power 12 M 750W","750W • 80+ Gold",120],
+["Corsair RM750e","750W • 80+ Gold",120],
+["MSI MAG A850GL","850W • 80+ Gold",125],
+["Corsair RM1000e","1000W • 80+ Gold",165],
+["be quiet! Dark Power 13 1000W","1000W • 80+ Titanium",280]
+],
+"Boîtiers":[
+["NZXT H5 Flow","ATX • Noir",90],
+["Corsair 3000D Airflow","ATX • Noir",80],
+["Corsair 4000D Airflow","ATX • Noir",100],
+["Fractal Pop Air","ATX • Noir",95],
+["Lian Li Lancool 216","ATX • Noir",110],
+["NZXT H6 Flow","ATX • Panoramique",130],
+["Phanteks NV5","ATX • Panoramique",125],
+["Montech Air 903 Max","ATX • Noir",85],
+["Cooler Master TD500 Mesh","ATX • Noir",100],
+["NZXT H9 Flow","ATX • Grand format",180]
+],
+"Refroidissement":[
+["DeepCool AG400","Ventirad",30],
+["Thermalright Peerless Assassin 120","Ventirad",45],
+["be quiet! Pure Rock 2","Ventirad",45],
+["Noctua NH-U12S","Ventirad",75],
+["Arctic Liquid Freezer III 240","Watercooling",90],
+["Corsair H100 RGB","Watercooling 240mm",115],
+["NZXT Kraken 360","Watercooling 360mm",190],
+["Corsair iCUE H150i","Watercooling 360mm",200],
+["Arctic P12 PWM 120mm","Ventilateur",10],
+["Corsair AF120 RGB","Ventilateur RGB",20]
+],
+"Écrans":[
+["AOC 24G2SP","24 pouces • 165 Hz",140],
+["MSI G244F","24 pouces • 170 Hz",150],
+["LG UltraGear 27GN800","27 pouces • 144 Hz",210],
+["Samsung Odyssey G5","27 pouces • 165 Hz",230],
+["AOC Gaming 27G2ZNE","27 pouces • 240 Hz",220],
+["Alienware AW2523HF","25 pouces • 360 Hz",400],
+["ASUS TUF VG27AQ","27 pouces • 165 Hz",260],
+["Samsung Odyssey OLED G6","27 pouces • OLED",650]
+],
+"Claviers":[
+["AULA F75","Mécanique • Sans fil",75],
+["AULA Win60 HE","Hall Effect • 60%",65],
+["SteelSeries Apex 3","Gaming",50],
+["Logitech G213","Gaming",55],
+["Corsair K70 RGB","Mécanique",150],
+["Razer Huntsman Mini","Mécanique • 60%",110],
+["HyperX Alloy Origins","Mécanique",100]
+],
+"Souris":[
+["Logitech G203","Gaming",30],
+["Logitech G502 Hero","Gaming",45],
+["Logitech G Pro X Superlight","Sans fil",110],
+["Razer DeathAdder V3","Gaming",65],
+["Razer Viper V3 Pro","Sans fil",160],
+["SteelSeries Rival 3","Gaming",35],
+["Corsair M65 RGB Ultra","Gaming",65]
+],
+"Casques":[
+["HyperX Cloud Stinger 2","Casque gaming",45],
+["Logitech G435","Sans fil",65],
+["Logitech G Pro X","Casque gaming",100],
+["SteelSeries Arctis Nova 5","Sans fil",140],
+["Razer BlackShark V2 X","Casque gaming",55],
+["Corsair HS80 RGB","Sans fil",110]
+],
+"Réseau":[
+["TP-Link Archer TX20E","Wi-Fi 6 • Bluetooth",35],
+["TP-Link Archer TX3000E","Wi-Fi 6 • Bluetooth",50],
+["TP-Link TXE75E","Wi-Fi 6E",65],
+["TP-Link Archer T3U","Adaptateur Wi-Fi USB",20],
+["Carte réseau Ethernet 2.5G","PCIe • Ethernet",30]
+],
+"Accessoires":[
+["Support casque RGB","Bureau",25],
+["Tapis de souris XL","800 x 300 mm",20],
+["Tapis de souris XXL","900 x 400 mm",30],
+["Hub USB 3.0","7 ports",25],
+["Support écran réglable","Bureau",40],
+["Rallonges câbles RGB","PC",35],
+["Kit câbles gainés","PC",45],
+["Pâte thermique Arctic MX-6","Refroidissement",9]
+]
+};
 
-function calculate(){
- let total=0;
- ids.forEach(id=>{
-  total+=Number(document.getElementById(id).value);
- });
- document.getElementById("total").textContent=total+" €";
- checkCompatibility();
+const categories = Object.keys(catalog);
+let selectedCategory = categories[0];
+let build = {};
+let budget = null;
+
+function renderCategories(){
+  const el=document.getElementById("categories");
+  el.innerHTML="";
+  categories.forEach(cat=>{
+    const b=document.createElement("button");
+    b.className="category"+(cat===selectedCategory?" active":"");
+    b.innerHTML="<strong>"+cat+"</strong><span>"+catalog[cat].length+" choix</span>";
+    b.onclick=()=>{selectedCategory=cat;renderCategories();renderProducts()};
+    el.appendChild(b);
+  });
 }
-
-function checkCompatibility(){
- const cpu=document.getElementById("cpu").selectedOptions[0];
- const board=document.getElementById("board").selectedOptions[0];
- const cpuSocket=cpu.dataset.socket;
- const boardSocket=board.dataset.socket;
- const result=document.getElementById("compat");
-
- if(cpuSocket===boardSocket){
-  result.textContent="✅ Socket du processeur et de la carte mère compatibles.";
-  result.style.color="#69e6a1";
- }else{
-  result.textContent="⚠️ Attention : le processeur et la carte mère n'ont pas le même socket.";
-  result.style.color="#ff8585";
- }
+function renderProducts(){
+  const search=document.getElementById("search").value.toLowerCase();
+  document.getElementById("categoryTitle").textContent=selectedCategory;
+  document.getElementById("categoryDescription").textContent=
+    catalog[selectedCategory].length+" références indicatives dans cette catégorie.";
+  const el=document.getElementById("products");
+  el.innerHTML="";
+  const list=catalog[selectedCategory].filter(p=>
+    (p[0]+" "+p[1]).toLowerCase().includes(search)
+  );
+  if(!list.length){el.innerHTML='<div class="empty">Aucun produit trouvé.</div>';return}
+  list.forEach(p=>{
+    const card=document.createElement("article");
+    card.className="product";
+    const name=document.createElement("h3");name.textContent=p[0];
+    const desc=document.createElement("p");desc.textContent=p[1];
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=selectedCategory;
+    const price=document.createElement("div");price.className="price";price.textContent=p[2]+" €";
+    const btn=document.createElement("button");btn.textContent=build[selectedCategory]?.[0]===p[0]?"Sélectionné":"Ajouter au PC";
+    btn.onclick=()=>addProduct(p);
+    card.append(tag,name,desc,price,btn);
+    el.appendChild(card);
+  });
 }
-
-function calculateFPS(){
- const gpu=document.getElementById("gpu").selectedOptions[0];
- const base=Number(gpu.dataset.fps);
- const game=document.getElementById("game").value;
- const resolution=Number(document.getElementById("resolution").value);
- const quality=Number(document.getElementById("quality").value);
-
- const gameFactor={
-  fortnite:1,
-  valorant:1.7,
-  gta:1.15,
-  minecraft:1.5
- };
-
- const estimate=Math.round(base*gameFactor[game]*resolution*quality);
- document.getElementById("fps").textContent=
- "Environ "+Math.round(estimate*0.85)+" à "+Math.round(estimate*1.15)+" FPS (simulation)";
+function addProduct(p){
+  build[selectedCategory]=p;
+  renderBuild();
+  renderProducts();
 }
-
-calculate();
+function renderBuild(){
+  const el=document.getElementById("build");
+  el.innerHTML="";
+  const items=Object.entries(build);
+  let total=0;
+  items.forEach(([cat,p])=>{
+    total+=p[2];
+    const line=document.createElement("div");
+    line.className="build-item";
+    const info=document.createElement("div");
+    const name=document.createElement("strong");name.textContent=p[0];
+    const detail=document.createElement("small");detail.textContent=cat+" • "+p[2]+" €";
+    info.append(name,detail);
+    const remove=document.createElement("button");
+    remove.className="remove";remove.textContent="Retirer";
+    remove.onclick=()=>{delete build[cat];renderBuild();renderProducts()};
+    line.append(info,remove);
+    el.appendChild(line);
+  });
+  if(!items.length)el.innerHTML='<div class="empty">Aucun composant sélectionné.</div>';
+  document.getElementById("total").textContent=total+" €";
+  document.getElementById("count").textContent=items.length;
+  document.getElementById("remaining").textContent=budget===null?"—":(budget-total)+" €";
+}
+function clearBuild(){
+  build={};renderBuild();renderProducts();
+  document.getElementById("fpsResult").textContent="Choisis tes composants pour commencer.";
+}
+function estimateFPS(){
+  const gpu=build["Cartes graphiques"];
+  const cpu=build["Processeurs"];
+  if(!gpu||!cpu){
+    document.getElementById("fpsResult").textContent="Ajoute un processeur et une carte graphique d'abord.";
+    return;
+  }
+  const game=document.getElementById("game").value;
+  const quality=document.getElementById("quality").value;
+  const gpuName=gpu[0].toLowerCase();
+  let power=1;
+  if(gpuName.includes("rx 580")||gpuName.includes("rx 590")||gpuName.includes("1660"))power=.65;
+  else if(gpuName.includes("6500")||gpuName.includes("2060"))power=.75;
+  else if(gpuName.includes("6600")||gpuName.includes("3060"))power=1;
+  else if(gpuName.includes("4060")||gpuName.includes("6650"))power=1.25;
+  else if(gpuName.includes("6700")||gpuName.includes("7600")||gpuName.includes("4070"))power=1.6;
+  else if(gpuName.includes("7700")||gpuName.includes("7800")||gpuName.includes("4080"))power=2.2;
+  else if(gpuName.includes("7900")||gpuName.includes("4090")||gpuName.includes("5080"))power=3;
+  else power=1.1;
+  const gameBase={fortnite:150,valorant:300,gta5:110,minecraft:200,rocket:220,apex:120};
+  const qualityFactor={low:1.5,medium:1,high:.7,ultra:.5};
+  const cpuName=cpu[0].toLowerCase();
+  const cpuFactor=cpuName.includes("ryzen 5 3600")||cpuName.includes("i3-12100")?.8:1;
+  const fps=Math.round(gameBase[game]*power*qualityFactor[quality]*cpuFactor);
+  document.getElementById("fpsResult").textContent="Environ "+fps+" FPS (estimation indicative)";
+}
+renderCategories();
+renderProducts();
+renderBuild();
 </script>
 </body>
 </html>
