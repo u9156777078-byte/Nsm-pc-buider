@@ -1,1 +1,138 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSM PC BUILDER</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d16;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:25px 0}
+h1{color:#a855f7;font-size:30px}
+header p{color:#9ca3af}
+.container{max-width:650px;margin:auto}
+.card{
+ background:#151c2b;border:1px solid #30394c;
+ border-radius:15px;padding:20px;margin:15px 0;
+}
+label{display:block;margin:18px 0 8px;font-weight:bold}
+select{
+ width:100%;padding:14px;border-radius:9px;
+ background:#0b1220;color:white;
+ border:1px solid #46516a;font-size:15px;
+}
+button{
+ width:100%;padding:15px;border:0;
+ border-radius:10px;background:#9333ea;
+ color:white;font-size:17px;font-weight:bold;
+ margin-top:22px;
+}
+.result{
+ text-align:center;background:#21153a;
+ padding:20px;border-radius:12px;margin-top:15px;
+}
+.fps{font-size:42px;color:#c084fc;font-weight:bold}
+.small{color:#9ca3af;font-size:12px}
+.price{font-size:25px;color:#4ade80}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>⚡ NSM PC BUILDER</h1>
+<p>Configure ton PC gaming et estime tes FPS</p>
+</header>
+
+<div class="card">
+<h2>🖥️ Configuration du PC</h2>
+
+<label>Processeur</label>
+<select id="cpu">
+<option value="0.7">Intel Core i5 ancien</option>
+<option value="0.85">Intel Core i5 récent</option>
+<option value="1">Intel Core i7 récent</option>
+<option value="0.8">AMD Ryzen 5</option>
+<option value="1.05">AMD Ryzen 7</option>
+</select>
+
+<label>Carte graphique</label>
+<select id="gpu">
+<option value="75" data-price="130">RX 590 8GB</option>
+<option value="90" data-price="160">RX 6500 XT</option>
+<option value="150" data-price="220">RTX 3060</option>
+<option value="190" data-price="280">RTX 4060</option>
+<option value="120" data-price="180">RX 6600</option>
+<option value="220" data-price="350">RX 7600</option>
+<option value="260" data-price="450">RTX 4070</option>
+</select>
+
+<label>Mémoire RAM</label>
+<select id="ram">
+<option value="0.75">8 Go</option>
+<option value="1">16 Go</option>
+<option value="1.08">32 Go</option>
+<option value="1.1">64 Go</option>
+</select>
+
+<label>Résolution</label>
+<select id="resolution">
+<option value="1">1080p</option>
+<option value="0.72">1440p</option>
+<option value="0.48">4K</option>
+</select>
+
+<label>Mode graphique Fortnite</label>
+<select id="mode">
+<option value="1.25">Mode Performance</option>
+<option value="0.8">Graphismes élevés</option>
+<option value="0.55">Graphismes épiques</option>
+</select>
+
+<button onclick="calculate()">CALCULER MES FPS</button>
+
+<div class="result" id="result">
+<h3>🎮 Estimation Fortnite</h3>
+<div class="fps">???</div>
+<p>Sélectionne ta configuration</p>
+</div>
+</div>
+
+<div class="card">
+<h2>💰 Prix du PC</h2>
+<p>Prix estimé de la carte graphique :</p>
+<div class="price" id="price">0 €</div>
+<p class="small">Estimation indicative, hors autres composants.</p>
+</div>
+
+<footer class="small" style="text-align:center;padding:20px">
+NSM PC BUILDER © 2026
+</footer>
+</div>
+
+<script>
+function calculate(){
+ const cpu=Number(document.getElementById("cpu").value);
+ const gpu=document.getElementById("gpu");
+ const base=Number(gpu.value);
+ const ram=Number(document.getElementById("ram").value);
+ const resolution=Number(document.getElementById("resolution").value);
+ const mode=Number(document.getElementById("mode").value);
+
+ const fps=Math.round(base*cpu*ram*resolution*mode);
+
+ document.getElementById("result").innerHTML=
+ '<h3>🎮 Estimation Fortnite</h3>'+
+ '<div class="fps">'+fps+' FPS</div>'+
+ '<p>FPS estimés</p>'+
+ '<p class="small">Les performances réelles dépendent du processeur exact, des réglages et de la scène du jeu.</p>';
+
+ document.getElementById("price").textContent=
+ gpu.options[gpu.selectedIndex].dataset.price+' €';
+}
+</script>
+</body>
+</html>
