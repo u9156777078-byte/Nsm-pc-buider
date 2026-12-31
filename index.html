@@ -7,132 +7,210 @@
 <title>NSM PC BUILDER</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090d16;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{text-align:center;padding:25px 0}
-h1{color:#a855f7;font-size:30px}
-header p{color:#9ca3af}
-.container{max-width:650px;margin:auto}
-.card{
- background:#151c2b;border:1px solid #30394c;
- border-radius:15px;padding:20px;margin:15px 0;
-}
-label{display:block;margin:18px 0 8px;font-weight:bold}
-select{
- width:100%;padding:14px;border-radius:9px;
- background:#0b1220;color:white;
- border:1px solid #46516a;font-size:15px;
-}
-button{
- width:100%;padding:15px;border:0;
- border-radius:10px;background:#9333ea;
- color:white;font-size:17px;font-weight:bold;
- margin-top:22px;
-}
-.result{
- text-align:center;background:#21153a;
- padding:20px;border-radius:12px;margin-top:15px;
-}
-.fps{font-size:42px;color:#c084fc;font-weight:bold}
-.small{color:#9ca3af;font-size:12px}
-.price{font-size:25px;color:#4ade80}
+body{margin:0;background:#090811;color:white;font-family:Arial,sans-serif}
+header{padding:28px 16px;text-align:center;background:linear-gradient(120deg,#160b32,#351078,#100b20);border-bottom:1px solid #8b45ff}
+.logo{font-size:30px;font-weight:900;color:#c69aff}
+header p{color:#d5c6e8}
+main{max-width:950px;margin:25px auto;padding:15px}
+h2{color:#c69aff}
+.card{background:#151321;border:1px solid #38245a;border-radius:15px;padding:20px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+label{display:block;color:#d9c9f5;margin-bottom:7px;font-size:14px}
+select{width:100%;padding:13px;border-radius:9px;background:#242035;color:white;border:1px solid #7042a8;font-size:15px}
+button{background:#873cff;color:white;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;width:100%;margin-top:15px}
+button:hover{background:#a66aff}
+.total{font-size:34px;color:#c69aff;font-weight:bold}
+.result{font-size:22px;color:#b98aff;font-weight:bold}
+.small{font-size:13px;color:#aaa;line-height:1.6}
+footer{text-align:center;padding:25px;color:#888}
 </style>
 </head>
 <body>
-<div class="container">
+
 <header>
-<h1>⚡ NSM PC BUILDER</h1>
-<p>Configure ton PC gaming et estime tes FPS</p>
+<div class="logo">NSM PC BUILDER</div>
+<p>Configure ton PC gaming idéal 🎮</p>
 </header>
 
+<main>
 <div class="card">
-<h2>🖥️ Configuration du PC</h2>
-
+<h2>💻 Configuration du PC</h2>
+<div class="grid">
+<div>
 <label>Processeur</label>
 <select id="cpu">
-<option value="0.7">Intel Core i5 ancien</option>
-<option value="0.85">Intel Core i5 récent</option>
-<option value="1">Intel Core i7 récent</option>
-<option value="0.8">AMD Ryzen 5</option>
-<option value="1.05">AMD Ryzen 7</option>
+<option value="90" data-socket="AM4">Ryzen 5 3600 — 90 €</option>
+<option value="130" data-socket="AM4">Ryzen 5 5600 — 130 €</option>
+<option value="190" data-socket="AM5">Ryzen 5 7600 — 190 €</option>
+<option value="250" data-socket="AM5">Ryzen 7 7700 — 250 €</option>
+<option value="110" data-socket="LGA1700">Intel i5-12400F — 110 €</option>
+<option value="180" data-socket="LGA1700">Intel i5-13400F — 180 €</option>
 </select>
+</div>
 
+<div>
 <label>Carte graphique</label>
 <select id="gpu">
-<option value="75" data-price="130">RX 590 8GB</option>
-<option value="90" data-price="160">RX 6500 XT</option>
-<option value="150" data-price="220">RTX 3060</option>
-<option value="190" data-price="280">RTX 4060</option>
-<option value="120" data-price="180">RX 6600</option>
-<option value="220" data-price="350">RX 7600</option>
-<option value="260" data-price="450">RTX 4070</option>
+<option value="100" data-fps="65">RX 590 8 Go — 100 €</option>
+<option value="130" data-fps="90">RX 6500 XT — 130 €</option>
+<option value="170" data-fps="115">RX 6600 — 170 €</option>
+<option value="230" data-fps="145">RX 7600 — 230 €</option>
+<option value="220" data-fps="140">RTX 3060 — 220 €</option>
+<option value="290" data-fps="175">RTX 4060 — 290 €</option>
+<option value="480" data-fps="220">RTX 4070 — 480 €</option>
 </select>
+</div>
 
+<div>
+<label>Carte mère</label>
+<select id="board">
+<option value="75" data-socket="AM4">Carte mère AM4 — 75 €</option>
+<option value="110" data-socket="AM5">Carte mère AM5 — 110 €</option>
+<option value="100" data-socket="LGA1700">Carte mère LGA1700 — 100 €</option>
+</select>
+</div>
+
+<div>
 <label>Mémoire RAM</label>
 <select id="ram">
-<option value="0.75">8 Go</option>
-<option value="1">16 Go</option>
-<option value="1.08">32 Go</option>
-<option value="1.1">64 Go</option>
+<option value="30">8 Go — 30 €</option>
+<option value="50">16 Go — 50 €</option>
+<option value="90">32 Go — 90 €</option>
+<option value="160">64 Go — 160 €</option>
 </select>
+</div>
 
+<div>
+<label>Stockage SSD</label>
+<select id="ssd">
+<option value="35">500 Go — 35 €</option>
+<option value="55">1 To — 55 €</option>
+<option value="100">2 To — 100 €</option>
+</select>
+</div>
+
+<div>
+<label>Alimentation</label>
+<select id="psu">
+<option value="50">550 W — 50 €</option>
+<option value="70">650 W — 70 €</option>
+<option value="100">750 W — 100 €</option>
+<option value="130">850 W — 130 €</option>
+</select>
+</div>
+
+<div>
+<label>Boîtier</label>
+<select id="case">
+<option value="45">Boîtier classique — 45 €</option>
+<option value="75">Boîtier gaming RGB — 75 €</option>
+<option value="110">Boîtier premium — 110 €</option>
+</select>
+</div>
+</div>
+<button onclick="calculate()">Calculer mon PC</button>
+</div>
+
+<div class="card">
+<h2>💶 Prix total estimé</h2>
+<div class="total" id="total">0 €</div>
+<p class="small">Prix indicatifs de démonstration, à actualiser selon les vendeurs.</p>
+</div>
+
+<div class="card">
+<h2>🎮 Estimateur FPS</h2>
+<div class="grid">
+<div>
+<label>Jeu</label>
+<select id="game">
+<option value="fortnite">Fortnite</option>
+<option value="valorant">Valorant</option>
+<option value="gta">GTA V</option>
+<option value="minecraft">Minecraft</option>
+</select>
+</div>
+<div>
 <label>Résolution</label>
 <select id="resolution">
 <option value="1">1080p</option>
 <option value="0.72">1440p</option>
 <option value="0.48">4K</option>
 </select>
-
-<label>Mode graphique Fortnite</label>
-<select id="mode">
-<option value="1.25">Mode Performance</option>
-<option value="0.8">Graphismes élevés</option>
-<option value="0.55">Graphismes épiques</option>
-</select>
-
-<button onclick="calculate()">CALCULER MES FPS</button>
-
-<div class="result" id="result">
-<h3>🎮 Estimation Fortnite</h3>
-<div class="fps">???</div>
-<p>Sélectionne ta configuration</p>
 </div>
+<div>
+<label>Qualité graphique</label>
+<select id="quality">
+<option value="1">Performance / Faible</option>
+<option value="0.8">Moyenne</option>
+<option value="0.65">Élevée</option>
+</select>
+</div>
+</div>
+<button onclick="calculateFPS()">Estimer les FPS</button>
+<p class="result" id="fps">Choisis tes paramètres !</p>
+<p class="small">Estimation illustrative uniquement : les performances réelles dépendent aussi du processeur, des pilotes, de la RAM, des réglages et des mises à jour du jeu. Ce résultat n'est pas un benchmark vérifié.</p>
 </div>
 
 <div class="card">
-<h2>💰 Prix du PC</h2>
-<p>Prix estimé de la carte graphique :</p>
-<div class="price" id="price">0 €</div>
-<p class="small">Estimation indicative, hors autres composants.</p>
+<h2>⚙️ Compatibilité</h2>
+<p id="compat">Appuie sur le bouton pour vérifier ta configuration.</p>
+<button onclick="checkCompatibility()">Vérifier la compatibilité</button>
 </div>
+</main>
 
-<footer class="small" style="text-align:center;padding:20px">
-NSM PC BUILDER © 2026
+<footer>
+NSM PC BUILDER © 2026<br>
+Créé pour les passionnés de gaming 💜
 </footer>
-</div>
 
 <script>
+const ids=["cpu","gpu","board","ram","ssd","psu","case"];
+
 function calculate(){
- const cpu=Number(document.getElementById("cpu").value);
- const gpu=document.getElementById("gpu");
- const base=Number(gpu.value);
- const ram=Number(document.getElementById("ram").value);
- const resolution=Number(document.getElementById("resolution").value);
- const mode=Number(document.getElementById("mode").value);
-
- const fps=Math.round(base*cpu*ram*resolution*mode);
-
- document.getElementById("result").innerHTML=
- '<h3>🎮 Estimation Fortnite</h3>'+
- '<div class="fps">'+fps+' FPS</div>'+
- '<p>FPS estimés</p>'+
- '<p class="small">Les performances réelles dépendent du processeur exact, des réglages et de la scène du jeu.</p>';
-
- document.getElementById("price").textContent=
- gpu.options[gpu.selectedIndex].dataset.price+' €';
+ let total=0;
+ ids.forEach(id=>{
+  total+=Number(document.getElementById(id).value);
+ });
+ document.getElementById("total").textContent=total+" €";
+ checkCompatibility();
 }
+
+function checkCompatibility(){
+ const cpu=document.getElementById("cpu").selectedOptions[0];
+ const board=document.getElementById("board").selectedOptions[0];
+ const cpuSocket=cpu.dataset.socket;
+ const boardSocket=board.dataset.socket;
+ const result=document.getElementById("compat");
+
+ if(cpuSocket===boardSocket){
+  result.textContent="✅ Socket du processeur et de la carte mère compatibles.";
+  result.style.color="#69e6a1";
+ }else{
+  result.textContent="⚠️ Attention : le processeur et la carte mère n'ont pas le même socket.";
+  result.style.color="#ff8585";
+ }
+}
+
+function calculateFPS(){
+ const gpu=document.getElementById("gpu").selectedOptions[0];
+ const base=Number(gpu.dataset.fps);
+ const game=document.getElementById("game").value;
+ const resolution=Number(document.getElementById("resolution").value);
+ const quality=Number(document.getElementById("quality").value);
+
+ const gameFactor={
+  fortnite:1,
+  valorant:1.7,
+  gta:1.15,
+  minecraft:1.5
+ };
+
+ const estimate=Math.round(base*gameFactor[game]*resolution*quality);
+ document.getElementById("fps").textContent=
+ "Environ "+Math.round(estimate*0.85)+" à "+Math.round(estimate*1.15)+" FPS (simulation)";
+}
+
+calculate();
 </script>
 </body>
 </html>
